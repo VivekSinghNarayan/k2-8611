@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8,611</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <!-- Visceral peripheral frost, blur, visor glove-wipe sweep & warm sunrise wash -->
+    <div id="peripheral-blur" class="peripheral-blur" aria-hidden="true"></div>
+    <div id="frost-overlay" class="frost-overlay" aria-hidden="true"></div>
+    <div id="visor-wipe" class="visor-wipe" aria-hidden="true"></div>
+    <div id="summit-warmth" class="summit-warmth" aria-hidden="true"></div>
+
+    <!-- Smooth 2.39:1 widescreen cinematic letterbox bars -->
+    <div id="letterbox-top" class="letterbox letterbox-top" aria-hidden="true"></div>
+    <div id="letterbox-bottom" class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+    <!-- Slow Roads-inspired minimalist click-anywhere opening overlay -->
+    <div id="intro-veil" class="intro-veil" role="button" tabindex="0" aria-label="Click anywhere to begin">
+      <div class="intro-inner">
+        <div class="intro-eyebrow">8,611 m &middot; Abruzzi Spur</div>
+        <h1 class="intro-title">K2</h1>
+        <div class="intro-cta">Click anywhere to begin</div>
+      </div>
+      <div class="intro-controls">
+        WASD Move <span class="sep">&middot;</span> Shift Sprint <span class="sep">&middot;</span> E Clip Rope <span class="sep">&middot;</span> C Brace <span class="sep">&middot;</span> F Wipe <span class="sep">&middot;</span> R Rest
+      </div>
+    </div>
+
+    <!-- Final Summit Floating Ending Title Card -->
+    <div id="ending-card" class="ending-card" aria-hidden="true">
+      <div class="ending-card-main">
+        <div class="ending-title">K2 SUMMIT REACHED</div>
+        <div class="ending-sub">8,611 m &middot; Karakoram</div>
+      </div>
+      <div class="ending-dismiss">Space / E to explore</div>
+    </div>
+
+    <!-- Ultra-minimalist in-climb HUD -->
+    <div id="hud" class="hud is-hidden" aria-live="polite">
+      <div class="altitude-readout">
+        <span id="altitude-value" class="altitude-value">6,700</span>
+        <span class="altitude-unit">m</span>
+      </div>
+
+      <button
+        id="audio-toggle"
+        class="audio-toggle"
+        type="button"
+        title="Toggle audio (M)"
+        aria-label="Toggle audio"
+      >
+        <span class="audio-dot"></span>
+      </button>
+
+      <!-- Tiny contextual diegetic prompt (shown only when directly relevant) -->
+      <div id="rope-prompt" class="rope-prompt" aria-hidden="true">
+        <kbd id="rope-prompt-key">E</kbd> <span id="rope-prompt-label">Clip In</span>
+      </div>
+
+      <div id="hints" class="hints">
+        <span><kbd>WASD</kbd> Move</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>Shift</kbd> Sprint</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>E</kbd> Rope</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>C</kbd> Brace</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>F</kbd> Wipe</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>R</kbd> Rest</span>
+        <span class="sep">&middot;</span>
+        <span><kbd>V</kbd> Camera</span>
+      </div>
+    </div>
+
+    <!-- Clean cinematic lower-third subtitles (shared between cutscenes & story monologues) -->
+    <div id="subtitle-box" class="subtitle-box" aria-hidden="true">
+      <p id="subtitle-text" class="subtitle-text"></p>
+    </div>
+
+    <!-- Toggleable Dark-Glass Dev Menu (hidden by default; toggle with ` or F2) -->
+    <aside id="dev-menu" class="dev-menu is-hidden" aria-label="Developer Menu">
+      <div class="dev-head">
+        <span class="dev-title">8,611 Dev Menu</span>
+        <span class="dev-keys">` / F2</span>
+      </div>
+      <div id="dev-stats" class="dev-stats">6,700 m &middot; s=0 / 4,962</div>
+
+      <div class="dev-section-label">Story Milestones</div>
+      <div class="dev-grid">
+        <button data-story="camp2" class="dev-btn dev-btn-sm" type="button">Camp II Dark</button>
+        <button data-story="bp" class="dev-btn dev-btn-sm" type="button">Black Pyramid</button>
+        <button data-story="camp3" class="dev-btn dev-btn-sm" type="button">Camp III Sea</button>
+        <button data-story="dz" class="dev-btn dev-btn-sm" type="button">8,000m Zone</button>
+      </div>
+
+      <div class="dev-section-label">Cutscene &amp; Audio Tests</div>
+      <button id="dev-btn-opening" class="dev-btn dev-btn-primary" type="button">
+        Preview Opening Vista Cutscene
+      </button>
+      <button id="dev-btn-nearfall" class="dev-btn dev-btn-primary" type="button">
+        20m Before Near-Fall Rope Rescue Cutscene
+      </button>
+      <button id="dev-btn-dreiton" class="dev-btn dev-btn-primary" type="button">
+        20m Before dreiton.mp3 Shoulder Trigger
+      </button>
+      <button id="dev-btn-regret" class="dev-btn dev-btn-primary" type="button">
+        20m Before Mid-Stage Regret Cutscene
+      </button>
+      <button id="dev-btn-serac" class="dev-btn dev-btn-primary" type="button">
+        Preview Bottleneck Serac Cutscene
+      </button>
+      <button id="dev-btn-warmth" class="dev-btn dev-btn-primary" type="button">
+        20m Before Song (warmth.mp3) Trigger
+      </button>
+      <button id="dev-btn-acceptance" class="dev-btn" type="button">
+        Trigger Summit Acceptance &amp; Ending
+      </button>
+
+      <div class="dev-section-label">Diegetic FX Tests</div>
+      <div class="dev-grid">
+        <button id="dev-btn-gust" class="dev-btn dev-btn-sm" type="button">Wind Gust</button>
+        <button id="dev-btn-frost" class="dev-btn dev-btn-sm" type="button">Frost Visor</button>
+        <button id="dev-btn-rest" class="dev-btn dev-btn-sm" type="button">Toggle Rest</button>
+        <button id="dev-btn-reset" class="dev-btn dev-btn-sm" type="button">Reset All</button>
+      </div>
+
+      <div class="dev-section-label">Landmarks</div>
+      <div class="dev-grid">
+        <button data-jump="1" class="dev-btn dev-btn-sm" type="button">Camp II</button>
+        <button data-jump="2" class="dev-btn dev-btn-sm" type="button">Black Pyramid</button>
+        <button data-jump="3" class="dev-btn dev-btn-sm" type="button">Camp III</button>
+        <button data-jump="4" class="dev-btn dev-btn-sm" type="button">Camp IV</button>
+        <button data-jump="5" class="dev-btn dev-btn-sm" type="button">Bottleneck</button>
+        <button data-jump="0" class="dev-btn dev-btn-sm" type="button">Summit</button>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
