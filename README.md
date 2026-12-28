@@ -1,5 +1,19 @@
 # K2 — 8,611m 🏔️
 
+<a href="https://k2-8611.vercel.app">
+  <img src="https://img.shields.io/badge/PLAY_LIVE-K2_8611m-2ea44f?style=for-the-badge&logo=vercel&logoColor=white" height="44" alt="Play Live" />
+</a>
+
+
+<img width="1408" height="881" alt="Screenshot 2026-12-27 at 7 54 54 PM" src="https://github.com/user-attachments/assets/9d02b541-2ae1-4999-bfa8-a48f800bd347" />
+
+<img width="1408" height="881" alt="Screenshot 2026-12-27 at 9 01 53 PM" src="https://github.com/user-attachments/assets/146e809a-b7a4-4211-9d9c-45d64480358e" />
+
+<img width="1408" height="881" alt="Screenshot 2026-12-27 at 9 02 08 PM" src="https://github.com/user-attachments/assets/fa61bb15-3c51-45f3-b96b-5dcc885bc966" />
+
+<img width="1408" height="881" alt="Screenshot 2026-12-27 at 10 12 51 PM" src="https://github.com/user-attachments/assets/4062d6b0-94d3-4108-9b1b-3841a82b58b8" />
+
+
 A cinematic 3D K2 mountaineering simulator built with **Three.js** and **Vite**. Ascend the Savage Mountain up to its 8,611m summit through dynamic weather, fixed-rope climbing mechanics, and story-driven cutscenes.
 
 ## ✨ Features
